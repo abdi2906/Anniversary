@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Happy 3rd Anniversary</title>
+<meta name="claude:search" content="Website ucapan anniversary 3 tahun yang romantis. Ada penghitung waktu bersama, timeline, galeri foto, kartu alasan, surat cinta, konfeti, pemutar musik, dan panel untuk mengganti lagu, foto, dan kata-kata. Tampilan pink lembut ala kartu ucapan digital.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@600&family=Poppins:wght@300;400;600&display=swap">
+<style>
+:root{--bg:#fff3f6;--card:#ffffffcc;--ink:#4a2a35;--mut:#8a6070;--accent:#e8658b;--accent2:#f7b2c4;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#241218;--card:#3a1e28cc;--ink:#fbe9ef;--mut:#d2a5b5}}
+:root[data-theme="dark"]{--bg:#241218;--card:#3a1e28cc;--ink:#fbe9ef;--mut:#d2a5b5}
+html{scroll-behavior:smooth;scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:Poppins,system-ui,sans-serif;font-weight:300;overflow-x:hidden}
+h1,h2,.script{font-family:'Dancing Script',cursive;font-weight:600}
+section{padding:64px 20px;max-width:760px;margin:auto;text-align:center}
+h2{font-size:2.2rem;margin:0 0 24px;color:var(--accent)}
+.card{background:var(--card);backdrop-filter:blur(8px);border-radius:20px;padding:20px;box-shadow:0 8px 30px #e8658b22}
+button{font:inherit;border:0;border-radius:99px;background:var(--accent);color:#fff;padding:12px 26px;cursor:pointer;font-weight:600}
+button.ghost{background:var(--card);color:var(--ink)}
+#gate{position:fixed;inset:0;z-index:50;background:linear-gradient(160deg,var(--accent2),var(--bg));display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;text-align:center;transition:opacity .8s}
+#gate h1{font-size:2.6rem;margin:0;color:var(--accent)}
+#hero{min-height:100svh;display:flex;flex-direction:column;justify-content:center;align-items:center}
+#hero h1{font-size:clamp(2.6rem,10vw,4.6rem);margin:0;color:var(--accent)}
+#names{font-size:1.5rem;margin:8px 0}
+#sub{min-height:3em;color:var(--mut)}
+.heart{position:fixed;top:-30px;z-index:1;pointer-events:none;animation:fall linear forwards;opacity:.7}
+@keyframes fall{to{transform:translateY(110vh) rotate(360deg)}}
+#count{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+#count div{padding:14px 4px}#count b{display:block;font-size:2rem;color:var(--accent);font-weight:600}
+.tl{text-align:left;border-left:3px solid var(--accent2);margin-left:8px}
+.tl .it{padding:0 0 24px 20px;position:relative;opacity:0;transform:translateY(20px);transition:.7s}
+.tl .it.on{opacity:1;transform:none}
+.tl .it:before{content:'';position:absolute;left:-9px;top:4px;width:15px;height:15px;border-radius:50%;background:var(--accent)}
+.tl small{color:var(--accent);font-weight:600}.tl h3{margin:2px 0;font-size:1.05rem}.tl p{margin:0;color:var(--mut)}
+#gal{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px}
+#gal figure{margin:0;aspect-ratio:1;border-radius:16px;overflow:hidden;position:relative;background:linear-gradient(135deg,var(--accent2),var(--accent));display:flex;align-items:center;justify-content:center;font-size:2.2rem;cursor:pointer}
+#gal img{width:100%;height:100%;object-fit:cover;transition:.4s}#gal figure:hover img{transform:scale(1.08)}
+#gal figcaption{position:absolute;bottom:0;left:0;right:0;background:#0006;color:#fff;font-size:.75rem;padding:4px}
+#lb{position:fixed;inset:0;background:#000d;z-index:60;display:none;align-items:center;justify-content:center;flex-direction:column;color:#fff;padding:20px}
+#lb img{max-width:100%;max-height:80vh;border-radius:12px}
+#rs{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(200px,1fr))}
+.flip{perspective:800px;height:130px;cursor:pointer}
+.flip>div{position:relative;width:100%;height:100%;transition:transform .7s;transform-style:preserve-3d}
+.flip.f>div{transform:rotateY(180deg)}
+.flip span{position:absolute;inset:0;backface-visibility:hidden;display:flex;align-items:center;justify-content:center;padding:14px;border-radius:20px;background:var(--card);box-shadow:0 8px 30px #e8658b22}
+.flip span:first-child{font-size:2rem;background:linear-gradient(135deg,var(--accent2),var(--accent))}
+.flip span:last-child{transform:rotateY(180deg);font-size:.95rem}
+#env{font-size:5rem;cursor:pointer;display:inline-block;animation:bob 2s infinite}
+@keyframes bob{50%{transform:translateY(-8px)}}
+#letter{display:none;text-align:left;white-space:pre-wrap;line-height:1.8;margin-top:16px}
+#boom{position:fixed;inset:0;pointer-events:none;z-index:40}
+#end{font-size:1.4rem;margin-top:20px;color:var(--accent);min-height:2em}
+#fab{position:fixed;right:14px;bottom:calc(14px + env(safe-area-inset-bottom,0px));z-index:30;display:flex;flex-direction:column;gap:8px}
+#fab button{width:48px;height:48px;padding:0;font-size:1.3rem}
+#pn{position:fixed;top:0;right:0;bottom:0;width:min(420px,100%);z-index:70;background:var(--bg);overflow:auto;padding:calc(16px + env(safe-area-inset-top,0px)) 16px 40px;transform:translateX(100%);transition:.4s;text-align:left;box-shadow:-8px 0 30px #0003}
+#pn.o{transform:none}
+#pn label{display:block;margin:12px 0 4px;font-weight:600;font-size:.85rem}
+#pn input,#pn textarea,#pn select{width:100%;padding:9px;border-radius:10px;border:1px solid var(--accent2);background:var(--card);color:var(--ink);font:inherit}
+#pn textarea{min-height:90px}
+.pv .no{display:none!important}
+</style>
+</head>
+<body>
+<div id="gate"><div style="font-size:4rem">💌</div><h1 id="gt"></h1><button id="open">Buka Hadiahku</button></div>
+<div id="hearts"></div>
+<section id="hero"><div class="script" style="font-size:1.4rem;color:var(--mut)">21 Desember 2023 · 21 Desember 2026</div><h1 id="ht"></h1><div id="names" class="script"></div><p id="sub"></p></section>
+<section><h2>Perjalanan Kita</h2><div class="card" id="count"></div></section>
+<section><h2>Momen Kita</h2><div class="tl" id="tl"></div></section>
+<section><h2>Galeri</h2><div id="gal"></div></section>
+<section><h2>Alasan Aku Cinta Kamu</h2><div id="rs"></div></section>
+<section><h2>Surat Untukmu</h2><div id="env">💌</div><div class="card" id="letter"></div></section>
+<section><h2>Kejutan</h2><button id="surp">Klik Aku 🎉</button><div id="end"></div></section>
+<footer style="text-align:center;padding:30px;color:var(--mut)">Dibuat dengan cinta ❤️</footer>
+<canvas id="boom"></canvas>
+<div id="lb"><img id="lbi" alt=""><p id="lbc"></p></div>
+<div id="fab"><button id="mp" class="ghost" title="Musik">🎵</button><button id="ed" class="ghost no-pv" title="Edit">⚙️</button></div>
+<audio id="au" loop></audio>
+<div id="pn">
+<h2 style="margin:0">Edit Website</h2>
+<label>Nama kamu</label><input id="e_n1"><label>Nama pasangan</label><input id="e_n2">
+<label>Judul utama</label><input id="e_title"><label>Kalimat pembuka</label><textarea id="e_sub"></textarea>
+<label>Momen (satu baris: tanggal | judul | cerita)</label><textarea id="e_tl" style="min-height:150px"></textarea>
+<label>Alasan cinta (satu baris satu alasan)</label><textarea id="e_rs"></textarea>
+<label>Isi surat</label><textarea id="e_letter" style="min-height:160px"></textarea>
+<label>Pesan kejutan</label><input id="e_end">
+<label>Lagu: upload MP3</label><input type="file" id="e_song" accept="audio/*">
+<label>atau tempel link audio</label><input id="e_url" placeholder="https://...mp3">
+<label>Foto (boleh pilih banyak)</label><input type="file" id="e_ph" accept="image/*" multiple>
+<button class="ghost" id="e_clr" style="margin-top:8px">Hapus semua foto</button>
+<label>Warna tema</label><select id="e_th"><option value="e8658b,f7b2c4">Pink</option><option value="a8324a,e9b872">Marun &amp; emas</option><option value="7b5cd6,c9b8f5">Ungu</option><option value="3b82c4,a9d1f2">Biru langit</option></select>
+<div style="display:flex;gap:8px;margin-top:18px"><button id="e_ok">Selesai</button><button class="ghost" id="e_pv">Mode Preview</button></div>
+</div>
+<script>
+/* ====== DATA AWAL (semua bisa diedit lewat tombol ⚙️) ====== */
+var S={n1:'Aku',n2:'Kamu',title:'Happy 3rd Anniversary ❤️',
+sub:'Tiga tahun bersama, dan aku masih memilihmu setiap hari.',
+start:new Date(2023,11,21),
+tl:'21 Des 2023 | Hari Jadian | Hari ketika semuanya dimulai.\n2024 | Tahun Pertama | Belajar saling mengenal lebih dalam.\n2025 | Tahun Kedua | Tertawa, bertengkar kecil, lalu makin dekat.\n21 Des 2026 | 3 Tahun | Terima kasih sudah bertahan bersamaku.',
+rs:'Kamu selalu bikin aku tertawa\nKamu sabar menghadapiku\nBersamamu, aku jadi diriku sendiri',
+letter:'Sayang,\n\nTiga tahun bukan waktu yang singkat. Terima kasih sudah menemaniku di hari baik maupun hari buruk. Aku bersyukur punya kamu.\n\nSemoga kita terus tumbuh bersama, tahun demi tahun.\n\nSelamat anniversary, aku sayang kamu. ❤️',
+end:'Terima kasih sudah bertahan 3 tahun bersamaku 🥹',photos:[]};
+var $=function(i){return document.getElementById(i)},au=$('au');
+function esc(t){var d=document.createElement('div');d.textContent=t;return d.innerHTML}
+function render(){
+ $('gt').textContent='Untuk '+S.n2+' 💌';$('ht').textContent=S.title;
+ $('names').textContent=S.n1+' ❤ '+S.n2;
+ $('tl').innerHTML=S.tl.split('\n').filter(Boolean).map(function(l){var p=l.split('|');
+  return '<div class="it"><small>'+esc(p[0]||'')+'</small><h3>'+esc((p[1]||'').trim())+'</h3><p>'+esc((p[2]||'').trim())+'</p></div>'}).join('');
+ watch();
+ var g=S.photos.length?S.photos:[1,2,3,4,5,6].map(function(){return null});
+ $('gal').innerHTML=g.map(function(p,i){return p?'<figure data-i="'+i+'"><img src="'+p.src+'" alt=""></figure>':'<figure>📷</figure>'}).join('');
+ $('rs').innerHTML=S.rs.split('\n').filter(Boolean).map(function(r,i){return '<div class="flip"><div><span>'+(i+1)+' ❤</span><span>'+esc(r)+'</span></div></div>'}).join('');
+ $('letter').textContent=S.letter;
+ var q=document.querySelectorAll('.flip');q.forEach(function(f){f.onclick=function(){f.classList.toggle('f')}});
+ document.querySelectorAll('#gal figure[data-i]').forEach(function(f){f.onclick=function(){$('lbi').src=S.photos[f.dataset.i].src;$('lb').style.display='flex'}});
+}
+var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting)e.target.classList.add('on')})});
+function watch(){document.querySelectorAll('.it').forEach(function(e){io.observe(e)})}
+$('lb').onclick=function(){this.style.display='none'};
+/* counter */
+function tick(){var a=S.start,b=new Date(),y=b.getFullYear()-a.getFullYear(),m=b.getMonth()-a.getMonth(),d=b.getDate()-a.getDate(),h=b.getHours(),mi=b.getMinutes(),s=b.getSeconds();
+ if(d<0){m--;d+=new Date(b.getFullYear(),b.getMonth(),0).getDate()}if(m<0){y--;m+=12}
+ var v=[[y,'Tahun'],[m,'Bulan'],[d,'Hari'],[h,'Jam'],[mi,'Menit'],[s,'Detik']];
+ $('count').innerHTML=v.map(function(x){return '<div><b>'+x[0]+'</b>'+x[1]+'</div>'}).join('')}
+setInterval(tick,1000);tick();
+/* typewriter */
+var tw;function type(){var t=S.sub,i=0;clearInterval(tw);$('sub').textContent='';tw=setInterval(function(){$('sub').textContent=t.slice(0,++i);if(i>=t.length)clearInterval(tw)},55)}
+/* hearts */
+function heart(){var h=document.createElement('span');h.className='heart';h.textContent=['❤','💖','🌸','💕'][Math.random()*4|0];
+ h.style.left=Math.random()*100+'vw';h.style.fontSize=(14+Math.random()*20)+'px';h.style.animationDuration=(6+Math.random()*6)+'s';
+ $('hearts').appendChild(h);setTimeout(function(){h.remove()},12000)}
+/* confetti */
+function boom(){var c=$('boom'),x=c.getContext('2d');c.width=innerWidth;c.height=innerHeight;
+ var P=[],col=['#e8658b','#f7b2c4','#ffd166','#fff','#c9b8f5'];
+ for(var i=0;i<160;i++)P.push({x:c.width/2,y:c.height/2,vx:(Math.random()-.5)*16,vy:Math.random()*-14-2,s:4+Math.random()*6,c:col[i%5]});
+ var n=0;(function f(){x.clearRect(0,0,c.width,c.height);P.forEach(function(p){p.x+=p.vx;p.y+=p.vy;p.vy+=.25;x.fillStyle=p.c;x.fillRect(p.x,p.y,p.s,p.s)});
+ if(n++<170)requestAnimationFrame(f);else x.clearRect(0,0,c.width,c.height)})()}
+$('surp').onclick=function(){boom();$('end').textContent=S.end};
+$('env').onclick=function(){$('letter').style.display='block';this.textContent='💗'};
+/* gate & music */
+$('open').onclick=function(){$('gate').style.opacity=0;setTimeout(function(){$('gate').style.display='none'},800);
+ type();setInterval(heart,700);if(au.src)au.play().catch(function(){})};
+$('mp').onclick=function(){if(!au.src){$('pn').classList.add('o');return}au.paused?au.play():au.pause()};
+/* editor */
+var map={n1:'e_n1',n2:'e_n2',title:'e_title',sub:'e_sub',tl:'e_tl',rs:'e_rs',letter:'e_letter',end:'e_end'};
+Object.keys(map).forEach(function(k){var el=$(map[k]);el.value=S[k];el.oninput=function(){S[k]=el.value;render();if(k=='sub')type()}});
+$('e_song').onchange=function(){var f=this.files[0];if(f){au.src=URL.createObjectURL(f);au.play().catch(function(){})}};
+$('e_url').onchange=function(){if(this.value){au.src=this.value;au.play().catch(function(){})}};
+$('e_ph').onchange=function(){Array.prototype.forEach.call(this.files,function(f){var r=new FileReader();r.onload=function(){S.photos.push({src:r.result});render()};r.readAsDataURL(f)})};
+$('e_clr').onclick=function(){S.photos=[];render()};
+$('e_th').onchange=function(){var v=this.value.split(',');document.documentElement.style.setProperty('--accent','#'+v[0]);document.documentElement.style.setProperty('--accent2','#'+v[1])};
+$('ed').onclick=function(){$('pn').classList.add('o')};$('e_ok').onclick=function(){$('pn').classList.remove('o')};
+$('e_pv').onclick=function(){$('pn').classList.remove('o');$('ed').style.display='none'};
+render();
+</script>
+</body>
+</html>
